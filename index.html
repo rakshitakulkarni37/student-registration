@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Online Registration System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="page-wrapper">
+        <div class="container">
+            <header class="form-header">
+                <div class="header-badge">Academic Portal &bull; 2026</div>
+                <h1>Student Online Registration</h1>
+                <p>Complete the form below to submit your course registration details.</p>
+            </header>
+
+            <section class="card">
+                <form id="registrationForm" action="process.php" method="POST" novalidate>
+                    <!-- Full Name -->
+                    <div class="form-group">
+                        <label for="fullName">Full Name <span class="required">*</span></label>
+                        <input
+                            type="text"
+                            id="fullName"
+                            name="full_name"
+                            placeholder="e.g., Aarav Sharma"
+                            autocomplete="name"
+                            required
+                        >
+                        <span class="error-msg" id="fullNameError"></span>
+                    </div>
+
+                    <!-- Email & Phone Row -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address <span class="required">*</span></label>
+                            <input
+                                type="email"
+                                id="email"
+                                name="email"
+                                placeholder="e.g., aarav.sharma@example.com"
+                                autocomplete="email"
+                                required
+                            >
+                            <span class="error-msg" id="emailError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="phone">Phone Number <span class="required">*</span></label>
+                            <input
+                                type="tel"
+                                id="phone"
+                                name="phone"
+                                placeholder="e.g., 9876543210"
+                                autocomplete="tel"
+                                required
+                            >
+                            <span class="error-msg" id="phoneError"></span>
+                        </div>
+                    </div>
+
+                    <!-- Gender & Date of Birth Row -->
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Gender <span class="required">*</span></label>
+                            <div class="radio-group" id="genderGroup">
+                                <label class="radio-option">
+                                    <input type="radio" name="gender" value="Male" required>
+                                    <span>Male</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="gender" value="Female" required>
+                                    <span>Female</span>
+                                </label>
+                                <label class="radio-option">
+                                    <input type="radio" name="gender" value="Other" required>
+                                    <span>Other</span>
+                                </label>
+                            </div>
+                            <span class="error-msg" id="genderError"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dob">Date of Birth <span class="required">*</span></label>
+                            <input
+                                type="date"
+                                id="dob"
+                                name="dob"
+                                required
+                            >
+                            <span class="error-msg" id="dobError"></span>
+                        </div>
+                    </div>
+
+                    <!-- Course Selection -->
+                    <div class="form-group">
+                        <label for="course">Course Selection <span class="required">*</span></label>
+                        <select id="course" name="course" required>
+                            <option value="">-- Select a Course --</option>
+                            <option value="B.Tech Computer Science & Engineering">B.Tech Computer Science &amp; Engineering</option>
+                            <option value="B.Tech Information Technology">B.Tech Information Technology</option>
+                            <option value="B.Tech Electronics & Communication">B.Tech Electronics &amp; Communication</option>
+                            <option value="B.Tech Mechanical Engineering">B.Tech Mechanical Engineering</option>
+                            <option value="BCA (Bachelor of Computer Applications)">BCA (Bachelor of Computer Applications)</option>
+                            <option value="MCA (Master of Computer Applications)">MCA (Master of Computer Applications)</option>
+                        </select>
+                        <span class="error-msg" id="courseError"></span>
+                    </div>
+
+                    <!-- Address -->
+                    <div class="form-group">
+                        <div class="label-row">
+                            <label for="address">Residential Address <span class="required">*</span></label>
+                            <span class="char-count" id="addressCount">0 / 250</span>
+                        </div>
+                        <textarea
+                            id="address"
+                            name="address"
+                            rows="3"
+                            maxlength="250"
+                            placeholder="Enter your complete street address, city, state, and PIN code"
+                            required
+                        ></textarea>
+                        <span class="error-msg" id="addressError"></span>
+                    </div>
+
+                    <!-- Form Actions -->
+                    <div class="form-actions">
+                        <button type="reset" id="resetBtn" class="btn btn-secondary">Clear Form</button>
+                        <button type="submit" id="submitBtn" class="btn btn-primary">Register Student</button>
+                    </div>
+                </form>
+            </section>
+
+            <footer class="page-footer">
+                <p>Web Technology Lab Assignment &bull; Student Registration System</p>
+            </footer>
+        </div>
+    </main>
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Custom JavaScript & jQuery Validation -->
+    <script src="script.js"></script>
+</body>
+</html>
